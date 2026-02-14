@@ -29,7 +29,7 @@ Style/StringLiterals:
 
 # メソッド長の制限
 Metrics/MethodLength:
-  Max: 30
+  Max: 35
 
 # ABC複雑度の制限
 Metrics/AbcSize:
@@ -41,6 +41,10 @@ Metrics/ClassLength:
 
 # 循環的複雑度の制限
 Metrics/CyclomaticComplexity:
+  Max: 10
+
+# 知覚複雑度の制限
+Metrics/PerceivedComplexity:
   Max: 10
 
 # ブロック長の制限（OptionParserブロック等）

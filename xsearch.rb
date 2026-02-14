@@ -53,6 +53,7 @@ module XSearch
       tool[:from_date] = options[:from] if options[:from]
       tool[:to_date] = options[:to] if options[:to]
       tool[:enable_image_understanding] = true if options[:images]
+      tool[:enable_video_understanding] = true if options[:videos]
       tool
     end
 
@@ -165,6 +166,10 @@ module XSearch
 
         opts.on("-i", "--images", "画像理解を有効化") do
           options[:images] = true
+        end
+
+        opts.on("-v", "--videos", "動画理解を有効化") do
+          options[:videos] = true
         end
 
         opts.on("-s", "--system-prompt PROMPT", "追加のシステムプロンプト") do |prompt|

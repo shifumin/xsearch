@@ -122,6 +122,19 @@ RSpec.describe XSearch::Client do
       end
     end
 
+    context "with video understanding enabled" do
+      before do
+        stub_request(:post, api_url)
+          .with { |req| JSON.parse(req.body)["tools"][0]["enable_video_understanding"] == true }
+          .to_return(status: 200, body: success_response, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "sends enable_video_understanding in request" do
+        result = client.search("動画", videos: true)
+        expect(result[:text]).not_to be_empty
+      end
+    end
+
     context "when API returns error" do
       before do
         stub_request(:post, api_url)
