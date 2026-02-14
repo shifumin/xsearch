@@ -2,23 +2,23 @@
 
 ## Project Overview
 
-Grok（xAI）APIを利用したX（Twitter）ポスト検索CLIツール。
+CLI tool for searching X (Twitter) posts using the Grok (xAI) API.
 
 ## Technology Stack
 
-| 項目 | 技術 |
-|------|------|
-| 言語 | Ruby 4.0.1（mise管理） |
+| Category | Technology |
+|----------|-----------|
+| Language | Ruby 4.0.1 (managed by mise) |
 | API | xAI Responses API (`POST https://api.x.ai/v1/responses`) |
-| モデル | `grok-4-1-fast` |
-| HTTP | `net/http`（標準ライブラリ） |
-| テスト | RSpec + WebMock |
+| Model | `grok-4-1-fast` |
+| HTTP | `net/http` (stdlib) |
+| Test | RSpec + WebMock |
 | Linter | RuboCop |
 
 ## Development Commands
 
 ```bash
-# 依存gemインストール
+# Install dependencies
 mise exec -- bundle install
 
 # RuboCop
@@ -27,24 +27,24 @@ mise exec -- bundle exec rubocop
 # RSpec
 mise exec -- bundle exec rspec
 
-# 実行（オプション詳細は README.md 参照）
-mise exec -- ruby xsearch.rb "検索クエリ"
-mise exec -- ruby xsearch.rb -u @username -i -v "検索クエリ"
+# Run (see README.md for full options)
+mise exec -- ruby xsearch.rb "search query"
+mise exec -- ruby xsearch.rb -u @username -i -v "search query"
 ```
 
 ## Environment Variables
 
-| 変数名 | 説明 | 設定場所 |
-|--------|------|----------|
-| `XAI_API_KEY` | xAI APIキー | `mise.local.toml` |
+| Variable | Description | Location |
+|----------|-------------|----------|
+| `XAI_API_KEY` | xAI API key | `mise.local.toml` |
 
 ## Architecture
 
-- `XSearch::Client` - xAI Responses APIとの通信を担当
-- `XSearch::CLI` - CLI引数パースとメイン処理
+- `XSearch::Client` - Handles communication with the xAI Responses API
+- `XSearch::CLI` - CLI argument parsing and main execution
 
 ## Coding Conventions
 
-- RuboCop設定に従う（`.rubocop.yml`）
-- ダブルクォート統一
-- publicメソッドにYARDコメント
+- Follow RuboCop configuration (`.rubocop.yml`)
+- Use double quotes for strings
+- Add YARD comments to public methods
