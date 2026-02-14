@@ -34,10 +34,12 @@ module XSearch
     # @param options [Hash] x_searchのフィルタオプション
     # @return [Hash] リクエストボディ
     def build_request_body(query, options)
+      system_content = "日本語で回答してください。"
+      system_content = "#{system_content}\n#{options[:system_prompt]}" if options[:system_prompt]
       {
         model: @model,
         input: [
-          { role: "system", content: "日本語で回答してください。" },
+          { role: "system", content: system_content },
           { role: "user", content: query }
         ],
         tools: [build_x_search_tool(options)]
@@ -163,6 +165,10 @@ module XSearch
 
         opts.on("-i", "--images", "画像理解を有効化") do
           options[:images] = true
+        end
+
+        opts.on("-s", "--system-prompt PROMPT", "追加のシステムプロンプト") do |prompt|
+          options[:system_prompt] = prompt
         end
 
         opts.on("-m", "--model MODEL", "使用モデル（デフォルト: #{DEFAULT_MODEL}）") do |model|

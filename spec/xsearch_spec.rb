@@ -64,6 +64,21 @@ RSpec.describe XSearch::Client do
       end
     end
 
+    context "with custom system prompt" do
+      before do
+        stub_request(:post, api_url)
+          .to_return(status: 200, body: success_response, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "appends custom prompt to default system prompt" do
+        client.search("test", system_prompt: "時系列でまとめてください。")
+        expect(
+          a_request(:post, api_url)
+            .with { |req| JSON.parse(req.body)["input"][0]["content"] == "日本語で回答してください。\n時系列でまとめてください。" }
+        ).to have_been_made
+      end
+    end
+
     context "with user filter" do
       before do
         stub_request(:post, api_url)
