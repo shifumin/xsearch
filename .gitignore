@@ -1,0 +1,25 @@
+# Bundler
+vendor/
+.bundle/
+
+# mise / direnv
+mise.local.toml
+.envrc
+.env
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# RSpec
+spec/examples.txt
+
+# Ruby LSP
+.ruby-lsp/
