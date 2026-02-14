@@ -27,8 +27,9 @@ mise exec -- bundle exec rubocop
 # RSpec
 mise exec -- bundle exec rspec
 
-# 実行
+# 実行（オプション詳細は README.md 参照）
 mise exec -- ruby xsearch.rb "検索クエリ"
+mise exec -- ruby xsearch.rb -u @username -i -v "検索クエリ"
 ```
 
 ## Environment Variables
