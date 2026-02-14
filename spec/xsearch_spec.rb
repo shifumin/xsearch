@@ -54,6 +54,14 @@ RSpec.describe XSearch::Client do
         result = client.search("Ruby")
         expect(result[:citations]).to eq(expected_citations)
       end
+
+      it "sends system prompt for Japanese output" do
+        client.search("Ruby")
+        expect(
+          a_request(:post, api_url)
+            .with { |req| JSON.parse(req.body)["input"][0] == { "role" => "system", "content" => "日本語で回答してください。" } }
+        ).to have_been_made
+      end
     end
 
     context "with user filter" do

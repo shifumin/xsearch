@@ -37,6 +37,7 @@ module XSearch
       {
         model: @model,
         input: [
+          { role: "system", content: "日本語で回答してください。" },
           { role: "user", content: query }
         ],
         tools: [build_x_search_tool(options)]
