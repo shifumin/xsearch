@@ -40,6 +40,10 @@ mise exec -- ruby xsearch.rb -s "Summarize in chronological order" "search query
 
 # Combine multiple options
 mise exec -- ruby xsearch.rb -u @user1 --from 2026-02-01 --images "illustration"
+
+# Filter-only search (no query needed when filters are specified)
+mise exec -- ruby xsearch.rb -u @username
+mise exec -- ruby xsearch.rb --from 2026-02-01 --to 2026-02-28
 ```
 
 ## Options

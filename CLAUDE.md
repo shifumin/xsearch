@@ -30,6 +30,7 @@ mise exec -- bundle exec rspec
 # Run (see README.md for full options)
 mise exec -- ruby xsearch.rb "search query"
 mise exec -- ruby xsearch.rb -u @username -i -v "search query"
+mise exec -- ruby xsearch.rb -u @username                       # Filter-only (no query)
 ```
 
 ## Environment Variables
