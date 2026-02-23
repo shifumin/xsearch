@@ -8,6 +8,7 @@ require "uri"
 module XSearch
   API_URL = "https://api.x.ai/v1/responses"
   DEFAULT_MODEL = "grok-4-1-fast"
+  DEFAULT_QUERY = "ポストを検索して表示してください"
 
   # xAI Responses APIと通信するクライアント
   class Client
@@ -122,8 +123,9 @@ module XSearch
       options = parse_options
       validate!(options)
 
+      query = options[:query].empty? ? DEFAULT_QUERY : options[:query]
       client = Client.new(api_key: options[:api_key], model: options[:model])
-      result = client.search(options[:query], options)
+      result = client.search(query, options)
 
       display(result)
     end
@@ -146,7 +148,7 @@ module XSearch
     # @return [OptionParser] パーサー
     def build_parser(options)
       OptionParser.new do |opts|
-        opts.banner = "Usage: xsearch [options] QUERY"
+        opts.banner = "Usage: xsearch [options] [QUERY]"
 
         opts.on("-u", "--user HANDLE", "検索対象ユーザー（複数指定可）") do |handle|
           options[:users] << handle.delete_prefix("@")
@@ -192,11 +194,20 @@ module XSearch
     # @raise [RuntimeError] バリデーションエラー時
     def validate!(options)
       raise "XAI_API_KEY が設定されていません。mise.local.toml に設定してください。" if options[:api_key].nil? || options[:api_key].empty?
-      raise "検索クエリを指定してください。\nUsage: xsearch [options] QUERY" if options[:query].empty?
+
+      if options[:query].empty? && !search_filters?(options)
+        raise "検索クエリを指定してください。フィルタ（--user, --from 等）を指定すればクエリなしでも検索できます。\nUsage: xsearch [options] [QUERY]"
+      end
 
       return unless options[:users].any? && options[:excludes].any?
 
       raise "allowed_x_handles と excluded_x_handles は同時に使用できません。"
+    end
+
+    # @param options [Hash] オプション
+    # @return [Boolean] 検索フィルタが指定されているか
+    def search_filters?(options)
+      options[:users].any? || options[:excludes].any? || options[:from] || options[:to]
     end
 
     # @param result [Hash] 検索結果（:text, :citations）

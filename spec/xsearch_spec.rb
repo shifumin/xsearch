@@ -190,10 +190,58 @@ RSpec.describe XSearch::Client do
       end
     end
 
-    context "when query is empty" do
+    context "when query is empty without filters" do
       it "raises error about missing query" do
         stub_const("ARGV", [])
-        expect { cli.run }.to raise_error(RuntimeError, /検索クエリ/)
+        expect { cli.run }.to raise_error(RuntimeError, /検索クエリを指定してください/)
+      end
+    end
+
+    context "when query is empty with only --images" do
+      it "raises error about missing query" do
+        stub_const("ARGV", ["--images"])
+        expect { cli.run }.to raise_error(RuntimeError, /検索クエリを指定してください/)
+      end
+    end
+
+    context "when query is empty with only --videos" do
+      it "raises error about missing query" do
+        stub_const("ARGV", ["--videos"])
+        expect { cli.run }.to raise_error(RuntimeError, /検索クエリを指定してください/)
+      end
+    end
+
+    context "when query is empty with --user filter" do
+      before do
+        ENV["XAI_API_KEY"] = "test_api_key"
+        stub_const("ARGV", ["--user", "@testuser"])
+        stub_request(:post, api_url)
+          .to_return(status: 200, body: success_response, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "succeeds without error" do
+        expect { cli.run }.not_to raise_error
+      end
+
+      it "sends default query to API" do
+        cli.run
+        expect(
+          a_request(:post, api_url)
+            .with { |req| JSON.parse(req.body)["input"][1]["content"] == XSearch::DEFAULT_QUERY }
+        ).to have_been_made
+      end
+    end
+
+    context "when query is empty with --from filter" do
+      before do
+        ENV["XAI_API_KEY"] = "test_api_key"
+        stub_request(:post, api_url)
+          .to_return(status: 200, body: success_response, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "succeeds without error" do
+        stub_const("ARGV", ["--from", "2026-02-01"])
+        expect { cli.run }.not_to raise_error
       end
     end
   end
