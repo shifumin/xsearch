@@ -9,6 +9,8 @@ module XSearch
   API_URL = "https://api.x.ai/v1/responses"
   DEFAULT_MODEL = "grok-4-1-fast"
   DEFAULT_QUERY = "ポストを検索して表示してください"
+  DEFAULT_SYSTEM_PROMPT = "日本語で回答してください。x_search の検索結果で実際に確認できたポストのみを根拠とし、" \
+                          "該当ポストが見つからない場合は推測や創作をせず「該当なし」と回答してください。"
 
   # xAI Responses APIと通信するクライアント
   class Client
@@ -35,7 +37,7 @@ module XSearch
     # @param options [Hash] x_searchのフィルタオプション
     # @return [Hash] リクエストボディ
     def build_request_body(query, options)
-      system_content = "日本語で回答してください。"
+      system_content = DEFAULT_SYSTEM_PROMPT
       system_content = "#{system_content}\n#{options[:system_prompt]}" if options[:system_prompt]
       {
         model: @model,

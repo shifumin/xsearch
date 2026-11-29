@@ -55,11 +55,11 @@ RSpec.describe XSearch::Client do
         expect(result[:citations]).to eq(expected_citations)
       end
 
-      it "sends system prompt for Japanese output" do
+      it "sends default system prompt forbidding fabrication" do
         client.search("Ruby")
         expect(
           a_request(:post, api_url)
-            .with { |req| JSON.parse(req.body)["input"][0] == { "role" => "system", "content" => "日本語で回答してください。" } }
+            .with { |req| JSON.parse(req.body)["input"][0] == { "role" => "system", "content" => XSearch::DEFAULT_SYSTEM_PROMPT } }
         ).to have_been_made
       end
     end
@@ -74,7 +74,7 @@ RSpec.describe XSearch::Client do
         client.search("test", system_prompt: "時系列でまとめてください。")
         expect(
           a_request(:post, api_url)
-            .with { |req| JSON.parse(req.body)["input"][0]["content"] == "日本語で回答してください。\n時系列でまとめてください。" }
+            .with { |req| JSON.parse(req.body)["input"][0]["content"] == "#{XSearch::DEFAULT_SYSTEM_PROMPT}\n時系列でまとめてください。" }
         ).to have_been_made
       end
     end
