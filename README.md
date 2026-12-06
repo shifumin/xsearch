@@ -2,6 +2,25 @@
 
 CLI tool for searching X (Twitter) posts using the Grok (xAI) API.
 
+## Example
+
+This tool sends your query to the Grok (xAI) API, which searches X posts and returns a summary with source URLs.
+
+```bash
+mise exec -- ruby xsearch.rb -u @username "Ruby"
+```
+
+Sample output (illustrative placeholder, not a live result):
+
+```text
+=== 検索結果 ===
+
+@username は Ruby の新しいバージョンについてポストしています。(sample text)
+
+--- 引用元 ---
+1. https://x.com/username/status/0000000000000000000
+```
+
 ## Setup
 
 ```bash
