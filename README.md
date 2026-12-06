@@ -7,18 +7,19 @@ CLI tool for searching X (Twitter) posts using the Grok (xAI) API.
 This tool sends your query to the Grok (xAI) API, which searches X posts and returns a summary with source URLs.
 
 ```bash
-mise exec -- ruby xsearch.rb -u @username "Ruby"
+mise exec -- ruby xsearch.rb "OpenAI"
 ```
 
-Sample output (illustrative placeholder, not a live result):
+Sample output from a live run (December 2026, trimmed for brevity):
 
 ```text
 === 検索結果 ===
 
-@username は Ruby の新しいバージョンについてポストしています。(sample text)
+OpenAIに関するX投稿の検索結果に基づき、以下の事実が確認できました：
 
---- 引用元 ---
-1. https://x.com/username/status/0000000000000000000
+- OpenAIは人工知能（AI）研究と展開に注力する研究組織および技術企業で、GPTシリーズ（ChatGPTの基盤）などを開発し、AGIが人類全体に利益をもたらすことを使命としている。[[1]](https://x.com/VampireTweetz/status/1840600165276876926)
+- OpenAIはデバイス操作やタスク自動化を行うAIエージェントを開発中である。[[4]](https://x.com/rowancheung/status/1755789379912470704)
+- OpenAIとAnthropicは未公開モデルのテストで暗号技術の弱点を共同発表し、耐量子暗号への移行を前倒しする方針を示した（2026年12月時点）。[[5]](https://x.com/kenebeii/status/2129417353897414863)
 ```
 
 ## Setup
